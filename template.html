@@ -9,18 +9,14 @@
 :root{--bg:#f6f3ee;--card:#fff;--ink:#1c1c1c;--mut:#7a746c;--line:#e6e0d6;--chip:#efe9df;--biz:#c8102e;--life:#0d7a6f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
-header{padding:14px 18px 6px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-h1{font-size:22px;margin:0;font-weight:700}
-.range{color:var(--mut);font-size:13px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
-.row>label{width:34px;font-size:12px;color:var(--mut)}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:30px}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip small{opacity:.7;margin-left:4px}
-select,input{font:inherit;font-size:14px;min-height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 8px}
-input{width:min(320px,100%)}
-.stat{font-size:13px;color:var(--mut)}
+header{display:flex;align-items:center;gap:6px;padding:8px 18px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0 6px 0 0;font-weight:700;white-space:nowrap}
+select,input,.ico{font:inherit;font-size:14px;height:32px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:0 8px}
+#day{flex:none}
+#flt{flex:0 1 auto;max-width:150px}
+#q{flex:1 1 100px;width:auto}
+.ico{flex:none;width:34px;padding:0;cursor:pointer;display:grid;place-items:center;margin-left:auto}
+.ico[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 main{padding:16px 18px 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -35,36 +31,34 @@ main{padding:16px 18px 40px}
 .url{padding:0 10px 8px;font-size:11.5px;color:var(--mut);overflow-wrap:anywhere}
 .url a{color:inherit}
 .empty{color:var(--mut);padding:40px;text-align:center}
-@media(max-width:700px){
-header{position:static;padding:10px 12px 4px}
-h1{font-size:19px}
-.row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-.row::-webkit-scrollbar{display:none}
-.row>label{flex:none}
-.row .chip{flex:none;white-space:nowrap}
-#cats,#whos{display:flex!important;flex-wrap:nowrap!important;gap:6px}
-input{flex:1 0 180px}
-.stat{flex:none;white-space:nowrap}
-main{padding:10px 8px 30px}
-.grid{grid-template-columns:1fr;gap:10px}
-.frame{max-height:none;overflow:visible}
-}
-details{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.meta{margin-top:24px;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.meta p{margin:2px 0}
+.meta a{color:inherit}
+details{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 summary{cursor:pointer}
 .quiet{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}
 .quiet a{color:var(--mut)}
+@media(max-width:700px){
+header{position:static;padding:8px}
+main{padding:8px 8px 30px}
+.grid{grid-template-columns:1fr;gap:10px}
+.frame{max-height:none;overflow:visible}
+}
+@media(max-width:480px){h1{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>쓰레드 말레이시아 조간</h1><select id="day" aria-label="날짜"></select><span class="range" id="range"></span></div>
-  <div class="row"><label>구분</label><span id="cats"></span></div>
-  <div class="row"><label>계정</label><span id="whos" style="display:flex;flex-wrap:wrap;gap:6px"></span></div>
-  <div class="row"><label>검색</label><input id="q" type="search" placeholder="글 내용·계정 검색"><span class="stat" id="stat"></span></div>
+  <h1>쓰레드 말레이시아 조간</h1>
+  <select id="day" aria-label="날짜"></select>
+  <select id="flt" aria-label="구분·계정"></select>
+  <input id="q" type="search" placeholder="검색" aria-label="글 내용·계정 검색" hidden>
+  <button class="ico" id="qbtn" type="button" aria-label="검색" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
 </header>
 <main>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>조건에 맞는 글이 없어요.</p>
+  <div class="meta" id="meta"></div>
   <details><summary id="quietSum"></summary><div class="quiet" id="quiet"></div></details>
 </main>
 <script id="digest-data" type="application/json">/*DATA*/</script>
@@ -75,14 +69,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Kuala_Lumpur',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false});
 const okH=h=>/^[A-Za-z0-9._]+$/.test(h), okU=u=>/^[A-Za-z0-9_-]+$/.test(u);
+const link=s=>esc(s).replace(/@([A-Za-z0-9._]+)/g,(m,h)=>`<a href="https://www.threads.com/@${h}" target="_blank" rel="noopener">@${h}</a>`);
+const short=d=>{const m=/(\d+)월 (\d+)일\((.)\)/.exec(d.label||'');return m?`${m[1]}/${m[2]}(${m[3]})`:d.date};
 const days=[...D.days].sort((a,b)=>a.date<b.date?1:-1);
 let day=null,cat='',who='',q='';
-$('#day').innerHTML=days.map(d=>`<option value="${esc(d.date)}">${esc(d.date)} 조간 (${d.posts.length})</option>`).join('');
-function chips(){
-  const ps=day.posts,cnt=c=>ps.filter(p=>!c||p.c===c).length;
-  $('#cats').innerHTML=[['','전체'],['사업','사업'],['생활','생활']].map(([v,l])=>`<button class="chip" data-cat="${v}" aria-pressed="${cat===v}">${l}<small>${cnt(v)}</small></button>`).join(' ');
-  const by={};for(const p of ps)if(!cat||p.c===cat)by[p.h]=(by[p.h]||0)+1;
-  $('#whos').innerHTML=`<button class="chip" data-who="" aria-pressed="${who===''}">전체<small>${Object.values(by).reduce((a,b)=>a+b,0)}</small></button>`+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([h,n])=>`<button class="chip" data-who="${esc(h)}" aria-pressed="${who===h}">@${esc(h)}<small>${n}</small></button>`).join('');
+$('#day').innerHTML=days.map(d=>`<option value="${esc(d.date)}">${esc(short(d))} · ${d.posts.length}개</option>`).join('');
+function opts(){
+  const ps=day.posts,cnt=c=>ps.filter(p=>!c||p.c===c).length,by={};
+  for(const p of ps)by[p.h]=(by[p.h]||0)+1;
+  $('#flt').innerHTML=[['','전체'],['c:사업','사업'],['c:생활','생활']].map(([k,l])=>`<option value="${k}">${l} ${cnt(k.slice(2))}</option>`).join('')
+    +'<optgroup label="계정">'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([h,n])=>`<option value="h:${esc(h)}">@${esc(h)} ${n}</option>`).join('')+'</optgroup>';
+  $('#flt').value=who?'h:'+who:cat?'c:'+cat:'';
 }
 function build(){
   $('#grid').innerHTML=day.posts.filter(p=>okH(p.h)&&okU(p.u)).map(p=>{const url=`https://www.threads.com/@${p.h}/post/${p.u}`;
@@ -91,21 +88,22 @@ function build(){
     <div class="ft"><b>@${esc(p.h)}</b><span class="cat" style="background:${p.c==='사업'?'var(--biz)':'var(--life)'}">${esc(p.c)}</span>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<time>${esc(fmt.format(new Date(p.dt)))}</time><a class="open" href="${url}" target="_blank" rel="noopener">열기 ↗</a></div>
     <div class="url"><a href="${url}" target="_blank" rel="noopener">${url.replace('https://www.','')}</a></div></article>`}).join('');
   const hs=new Set(day.posts.map(p=>p.h)),quiet=(D.accounts||[]).filter(a=>!hs.has(a.h));
+  $('#meta').innerHTML=`<p>${esc(day.label)} (말레이시아 시간) · ${day.checked}개 계정 중 ${hs.size}개 계정에서 글 ${day.posts.length}개</p>`+(day.note?`<p>${link(day.note)}</p>`:'');
   $('#quietSum').textContent=`이 기간에 글이 없는 계정 ${quiet.length}개`;
   $('#quiet').innerHTML=quiet.filter(a=>okH(a.h)).map(a=>`<a href="https://www.threads.com/@${a.h}" target="_blank" rel="noopener">@${esc(a.h)}</a>`).join('');
-  $('#range').textContent=`${day.label} (말레이시아 시간) · ${day.checked}개 계정 확인${day.note?' · '+day.note:''}`;
   apply();
 }
 function apply(){
   let n=0;for(const el of document.querySelectorAll('.card')){const show=(!cat||el.dataset.c===cat)&&(!who||el.dataset.h===who)&&(!q||el.dataset.q.includes(q));el.hidden=!show;if(show)n++}
-  $('#empty').hidden=n>0;$('#stat').textContent=`${n}개 표시 · 전체 ${day.posts.length}개 · 글 올린 계정 ${new Set(day.posts.map(p=>p.h)).size}/${day.checked}`;chips();
+  $('#empty').hidden=n>0;
 }
-function load(date){day=days.find(d=>d.date===date)||days[0];cat='';who='';q='';$('#q').value='';build()}
-document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if('cat' in b.dataset){cat=b.dataset.cat;who=''}else if('who' in b.dataset)who=b.dataset.who;apply()});
+function load(date){day=days.find(d=>d.date===date)||days[0];cat='';who='';q='';$('#q').value='';opts();build()}
+$('#flt').onchange=e=>{const v=e.target.value;cat=v.startsWith('c:')?v.slice(2):'';who=v.startsWith('h:')?v.slice(2):'';apply()};
+$('#qbtn').onclick=()=>{const i=$('#q'),on=i.hidden;i.hidden=!on;$('#qbtn').setAttribute('aria-pressed',String(on));if(on)i.focus();else{i.value='';q='';apply()}};
 $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();apply()};
 $('#day').onchange=e=>load(e.target.value);
 window.addEventListener('message',e=>{if(!/^https:\/\/www\.threads\.(com|net)$/.test(e.origin))return;const h=parseInt(e.data,10);if(!(h>50&&h<20000))return;for(const f of document.querySelectorAll('.frame iframe'))if(f.contentWindow===e.source){f.style.height=h+'px';break}});
-if(days.length)load(days[0].date);else $('#range').textContent='아직 수집된 날이 없어요.';
+if(days.length)load(days[0].date);else $('#meta').textContent='아직 수집된 날이 없어요.';
 }
 </script>
 </body>
